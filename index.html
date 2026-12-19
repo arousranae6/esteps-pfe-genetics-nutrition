@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zero Family Clinic — Nutrition Intake Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PFE hiring exercise prototype</p>
+      <h1>Zero Family Clinic</h1>
+      <p class="muted">Nutrition intake + clinician review</p>
+    </div>
+    <span class="badge">Prototype • not medical advice</span>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="Prototype views">
+      <button class="tab active" data-target="formView">Patient form</button>
+      <button class="tab" data-target="clinicianView">Clinician view</button>
+    </nav>
+
+    <section id="formView" class="view active">
+      <div class="panel intro">
+        <div>
+          <h2>Digital nutrition assessment</h2>
+          <p>Structured version of the clinic's paper form. Required fields are marked *.</p>
+        </div>
+        <button id="loadHedi" class="secondary" type="button">Load Hédi example</button>
+      </div>
+
+      <form id="patientForm">
+        <section class="panel">
+          <h3>1. Patient</h3>
+          <div class="grid two">
+            <label>Full name *<input id="fullName" required></label>
+            <label>Patient file *<input id="patientFile" required></label>
+            <label>Date of birth *<input id="dob" type="date" required></label>
+            <label>Date of visit *<input id="visitDate" type="date" required></label>
+            <label>Lives with<input id="livesWith"></label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>2. Body</h3>
+          <div class="grid three">
+            <label>Height (cm) *<input id="height" type="number" min="100" max="230" required></label>
+            <label>Weight today (kg) *<input id="weightNow" type="number" min="25" max="250" step="0.1" required></label>
+            <label>Weight 6 months ago (kg)<input id="weightBefore" type="number" min="25" max="250" step="0.1"></label>
+          </div>
+          <fieldset>
+            <legend>Was weight loss unplanned?</legend>
+            <label class="inline"><input type="radio" name="unplanned" value="yes"> Yes</label>
+            <label class="inline"><input type="radio" name="unplanned" value="no"> No</label>
+            <label class="inline"><input type="radio" name="unplanned" value="unknown"> Unsure</label>
+          </fieldset>
+        </section>
+
+        <section class="panel">
+          <h3>3. Eating</h3>
+          <div class="grid two">
+            <label>Meals per day<input id="meals" type="number" min="0" max="10"></label>
+            <label>Appetite
+              <select id="appetite">
+                <option value="">Choose…</option>
+                <option>Normal</option>
+                <option>Less than before</option>
+                <option>More than before</option>
+              </select>
+            </label>
+          </div>
+          <p class="field-label">Protein foods per week</p>
+          <div class="grid four">
+            <label>Eggs<input id="eggs" type="number" min="0" max="30"></label>
+            <label>Meat<input id="meat" type="number" min="0" max="30"></label>
+            <label>Fish<input id="fish" type="number" min="0" max="30"></label>
+            <label>Lentils / beans<input id="legumes" type="number" min="0" max="30"></label>
+          </div>
+          <div class="grid two">
+            <label>Dairy per day<input id="dairy" type="text" placeholder="e.g. 1 yogurt"></label>
+            <label>Water per day<input id="water" type="text" placeholder="e.g. 3 glasses"></label>
+          </div>
+          <fieldset>
+            <legend>Problems chewing?</legend>
+            <label class="inline"><input type="radio" name="chewing" value="yes"> Yes</label>
+            <label class="inline"><input type="radio" name="chewing" value="no"> No</label>
+          </fieldset>
+          <label id="chewingDetailWrap">What makes chewing difficult?<input id="chewingDetail" placeholder="e.g. dentures hurt"></label>
+          <label>Supplements<input id="supplements"></label>
+        </section>
+
+        <section class="panel">
+          <h3>4. Activity and health</h3>
+          <label>Walking / recent change<textarea id="walking" rows="2"></textarea></label>
+          <div class="grid two">
+            <label>Falls in last 6 months<input id="falls" type="number" min="0" max="20"></label>
+            <label>Approximate fall date<input id="fallDate" type="date"></label>
+          </div>
+          <fieldset>
+            <legend>Uses a smart insole?</legend>
+            <label class="inline"><input type="radio" name="insole" value="yes"> Yes</label>
+            <label class="inline"><input type="radio" name="insole" value="no"> No</label>
+          </fieldset>
+          <label>Medicines / notes<input id="medicines"></label>
+          <label>Time outside in daylight<input id="daylight"></label>
+        </section>
+
+        <section class="panel dna-box">
+          <h3>5. External DNA report</h3>
+          <p><strong>Consumer report available.</strong> In this prototype it is recorded as an external, unverified wellness report and is <strong>not</strong> used to create nutrition targets.</p>
+          <label class="inline"><input id="dnaConsent" type="checkbox"> Patient consent to store a reference to the report was confirmed</label>
+          <p class="hint">Production design: identity data and genomic/health data should be stored separately and linked with a pseudonymous identifier.</p>
+        </section>
+
+        <div class="actions">
+          <button type="submit">Save assessment</button>
+          <span id="saveStatus" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="clinicianView" class="view">
+      <div class="panel clinician-head">
+        <div>
+          <p class="eyebrow">Clinician review</p>
+          <h2 id="clinicianName">No assessment saved</h2>
+          <p id="clinicianMeta" class="muted">Save the form first.</p>
+        </div>
+        <span class="badge caution">Human review required</span>
+      </div>
+
+      <div class="metric-grid">
+        <article class="metric"><span>BMI</span><strong id="mBmi">—</strong></article>
+        <article class="metric"><span>6-mo weight change</span><strong id="mWeightLoss">—</strong></article>
+        <article class="metric"><span>Pre-fall avg steps*</span><strong>4,657</strong></article>
+        <article class="metric"><span>Post-fall avg steps*</span><strong>2,268</strong></article>
+      </div>
+
+      <section class="panel">
+        <div class="section-title">
+          <div><h3>Dietitian flags</h3><p class="muted">Rules suggest review; they do not diagnose or prescribe.</p></div>
+        </div>
+        <div id="flags"></div>
+      </section>
+
+      <section class="panel">
+        <h3>Activity trend</h3>
+        <p class="muted">Daily-step file, averaged by week on days with ≥8 h insole wear. The recorded fall was 1 Oct 2026.</p>
+        <div id="stepChart" class="chart" aria-label="Weekly step trend"></div>
+        <p class="trend-note"><strong>Descriptive change:</strong> valid-wear daily steps averaged 4,657 before the fall and 2,268 after it (51.3% lower). Average gait speed changed from 1.03 to 0.76 m/s.</p>
+      </section>
+
+      <section class="panel dna-review">
+        <h3>DNA report decision</h3>
+        <div class="status-row">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Do not use for automatic diet recommendations.</strong>
+            <p>The report is a consumer wellness report with limited/moderate evidence labels. Keep it as an external document pending provenance, consent and qualified clinical/genetic review. Do not turn ACTN3, VDR or MTHFR results into prescriptions automatically.</p>
+          </div>
+        </div>
+        <details>
+          <summary>Privacy handling</summary>
+          <p>In a production system, keep identifying information in a separate identity store. Link clinical/genomic records using a pseudonymous patient key. Limit access, log access, define retention, and record consent.</p>
+        </details>
+      </section>
+
+      <p class="footnote">*Prototype calculation only. Short-wear and non-wear days are excluded from the comparison so missing wear is not treated as low activity.</p>
+    </section>
+  </main>
+
+  <footer>Prototype for a hiring exercise • No automated medical decision-making</footer>
+  <script src="app.js"></script>
+</body>
+</html>

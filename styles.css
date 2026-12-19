@@ -1,0 +1,31 @@
+
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --text:#172033; --muted:#687386;
+  --line:#dfe4ea; --brand:#4f3aad; --brand2:#6f59ca; --warn:#8a4b00;
+  --warnbg:#fff4df; --danger:#8b2030; --dangerbg:#fff0f2; --ok:#17623b; --okbg:#eef8f2;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text)}
+.topbar{background:linear-gradient(120deg,#3f2b99,#5d42b7);color:#fff;padding:28px max(24px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;gap:24px;align-items:center}
+h1,h2,h3,p{margin-top:0} h1{margin-bottom:4px;font-size:30px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:800;opacity:.75;margin-bottom:7px}
+.muted{color:var(--muted)}.topbar .muted{color:#e7e1ff}
+.badge{display:inline-block;padding:8px 11px;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff55;font-size:12px;font-weight:700;white-space:nowrap}.badge.caution{background:var(--warnbg);border-color:#f0d398;color:var(--warn)}
+main{max-width:1080px;margin:0 auto;padding:26px 20px 60px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}.tab{border:1px solid var(--line);background:#fff;color:var(--text);padding:10px 15px;border-radius:10px;cursor:pointer;font-weight:700}.tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.view{display:none}.view.active{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 16px;box-shadow:0 2px 8px rgba(29,37,52,.03)}
+.intro,.clinician-head,.section-title{display:flex;justify-content:space-between;gap:18px;align-items:center}
+.grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+label,.field-label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;margin-top:6px;padding:11px 12px;border:1px solid #cfd6df;border-radius:9px;background:#fff;color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid #dcd5ff;border-color:var(--brand)}
+fieldset{border:0;padding:0;margin:15px 0 7px}legend{font-size:13px;font-weight:700;margin-bottom:8px}.inline{display:inline-flex;align-items:center;gap:7px;margin:0 18px 0 0;font-weight:500}.inline input{width:auto;margin:0}
+button{border:0;border-radius:10px;background:var(--brand);color:#fff;padding:11px 16px;font-weight:800;cursor:pointer}.secondary{background:#fff;color:var(--brand);border:1px solid #cfc5f7}
+.actions{display:flex;align-items:center;gap:14px;padding:3px 0 18px}.hint,.footnote{font-size:12px;color:var(--muted)}.dna-box{border-left:4px solid var(--brand2)}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.metric span{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.metric strong{font-size:22px}
+.flag{border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:12px;padding:14px 15px;margin:10px 0;background:#fff}.flag.high{border-left-color:var(--danger);background:var(--dangerbg)}.flag.medium{background:var(--warnbg)}.flag.ok{border-left-color:var(--ok);background:var(--okbg)}.flag h4{margin:0 0 5px;font-size:15px}.flag p{margin:0;color:#4f596b;font-size:13px;line-height:1.45}
+.chart{height:250px;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:hidden}.chart svg{width:100%;height:100%}.trend-note{font-size:13px;color:#4f596b;margin:12px 0 0}
+.status-row{display:flex;gap:12px}.status-dot{width:11px;height:11px;border-radius:50%;background:#d18300;margin-top:5px;flex:0 0 auto}.dna-review p{color:#4f596b;line-height:1.5}
+footer{text-align:center;color:#7c8799;font-size:12px;padding:0 20px 30px}
+@media(max-width:760px){.topbar,.intro,.clinician-head{align-items:flex-start;flex-direction:column}.grid.two,.grid.three,.grid.four,.metric-grid{grid-template-columns:1fr 1fr}.metric-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.grid.two,.grid.three,.grid.four{grid-template-columns:1fr}.topbar{padding:22px 18px}.metric-grid{grid-template-columns:1fr 1fr}}
