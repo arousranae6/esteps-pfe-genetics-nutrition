@@ -96,9 +96,9 @@ function drawChart(){
   let grid="";
   [0,2500,5000].forEach(v=>{grid+=`<line x1="${pad}" y1="${y(v)}" x2="${W-pad}" y2="${y(v)}" stroke="#e5e8ee"/><text x="2" y="${y(v)+4}" font-size="11" fill="#7a8494">${v}</text>`;});
   const path=weeklyData.map((d,i)=>`${i?"L":"M"}${x(i)},${y(d.steps)}`).join(" ");
-  const dots=weeklyData.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d.steps)}" r="3.5" fill="#4f3aad"><title>${d.label}: ${d.steps} steps/day</title></circle>`).join("");
+  const dots=weeklyData.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d.steps)}" r="3.5" fill="#3f6f57"><title>${d.label}: ${d.steps} steps/day</title></circle>`).join("");
   const labels=weeklyData.map((d,i)=> i%2===0?`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#7a8494">${d.label}</text>`:"").join("");
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img"><title>Weekly average steps</title>${grid}<path d="${path}" fill="none" stroke="#4f3aad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img"><title>Weekly average steps</title>${grid}<path d="${path}" fill="none" stroke="#3f6f57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${labels}</svg>`;
 }
 
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
